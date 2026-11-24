@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       "Weather, snow days, what to pack, winter food and the best day trips — a local's guide to visiting Amman in winter.",
     url: "https://zowar.net/blog/amman-in-winter",
     type: "article",
-    images: [{ url: "/images/blog/amman-cafe-city-view.jpg", alt: "Café with a view over Amman's hills" }],
+    images: [{ url: "/images/blog/amman-citadel-view-through-wall.jpg", alt: "View of Jabal Al-Qal'a and the Citadel through an old stone wall in Amman" }],
   },
   keywords: [
     "Amman in winter",
@@ -69,7 +69,7 @@ const articleSchema = {
       description:
         "Weather, snow days, cold buildings, what to pack, winter food and the best day trips for visiting Amman in winter.",
       url: "https://zowar.net/blog/amman-in-winter",
-      image: "https://zowar.net/images/blog/amman-cafe-city-view.jpg",
+      image: "https://zowar.net/images/blog/amman-citadel-view-through-wall.jpg",
       datePublished: PUBLISHED_ISO,
       dateModified: PUBLISHED_ISO,
       author: {
@@ -195,15 +195,15 @@ export default function AmmanInWinter() {
           <figure className="mb-10">
             <div className="relative h-72 w-full overflow-hidden rounded-3xl sm:h-96">
               <Image
-                src="/images/blog/amman-cafe-city-view.jpg"
-                alt="Café with a view over Amman's hills"
+                src="/images/blog/amman-citadel-view-through-wall.jpg"
+                alt="View of the Citadel hill and downtown Amman through a gap in an old stone wall"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 768px"
                 priority
               />
             </div>
-            <figcaption className="mt-2 text-center text-xs text-neutral-600">Clear winter light over Amman&apos;s hills</figcaption>
+            <figcaption className="mt-2 text-center text-xs text-neutral-600">The Citadel from across the valley. Clear winter days bring the sharpest views of Amman&apos;s hills</figcaption>
           </figure>
 
           <section id="short-answer" className="scroll-mt-20 rounded-3xl border border-black/8 bg-white p-6 sm:p-8">

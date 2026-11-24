@@ -11,6 +11,16 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "best-dinner-amman",
+    title: "Best Dinner in Amman: Grills, Mansaf, Fine Dining & Iraqi Masgouf",
+    description:
+      "Charcoal grills at Zuhoor Al Shafa and Ward, mansaf at Da7berha and Sufra, cooking at Beit Sitti, Alee and Dara for modern Arabic, wood-fired carp at Al-Mahar, and cheap eats downtown.",
+    tag: "Food Guide",
+    readTime: "15 min read",
+    image: "/images/blog/amman-evening-terrace-lanterns.jpg",
+    imageAlt: "A lantern-lit outdoor terrace with Bedouin-style cushions on a hillside above Amman at night",
+  },
+  {
     slug: "driving-in-jordan",
     title: "Driving in Jordan: Renting a Car, Road Rules & the Best Routes",
     description:
@@ -47,8 +57,8 @@ export const posts: Post[] = [
       "Temperatures, rain and the occasional snow day, why buildings feel colder inside, what to pack, winter food, and which day trips are best this time of year.",
     tag: "Travel Planning",
     readTime: "8 min read",
-    image: "/images/blog/amman-cafe-city-view.jpg",
-    imageAlt: "Café with a view over Amman's hills",
+    image: "/images/blog/amman-citadel-view-through-wall.jpg",
+    imageAlt: "View of the Citadel hill and downtown Amman through a gap in an old stone wall",
   },
   {
     slug: "is-amman-safe",

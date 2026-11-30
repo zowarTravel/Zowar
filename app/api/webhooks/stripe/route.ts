@@ -66,8 +66,8 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   const locale = meta.lang ?? "en";
   const promoCode = meta.promo_code || undefined;
 
-  // Revenue: fixed price per participant at time of booking (Full stays at 28 JOD as before)
-  const pricePerPersonJOD = experience === "highlights" ? PRICE_PER_PERSON_JOD.highlights : 28;
+  // Revenue: list price per participant, from the same table checkout charges from.
+  const pricePerPersonJOD = PRICE_PER_PERSON_JOD[experience];
   const grossRevenue = participants * pricePerPersonJOD;
 
   const partners = getPartners();

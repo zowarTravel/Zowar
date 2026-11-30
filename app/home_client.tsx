@@ -6,6 +6,10 @@ import Image from "next/image";
 import { Fredoka, Tajawal } from "next/font/google";
 import TestimonialsSection from "./components/TestimonialsSection";
 import { posts } from "./blog/posts";
+import { PRICE_PER_PERSON_JOD } from "@/app/lib/experiences";
+
+// Lowest per-person price across experiences, for the hero "From" line.
+const fromPriceJod = Math.min(...Object.values(PRICE_PER_PERSON_JOD));
 
 // The three newest guides, shown on the homepage.
 const featuredPosts = posts.slice(0, 3);
@@ -139,13 +143,12 @@ export default function HomeClient() {
       [
         {
           key: "cultural" as const,
-          label: { en: "Cultural Immersion", ar: "تجربة ثقافية", es: "Inmersión Cultural" },
-          flip: { en: "Local Delights", ar: "مذاقات محلية", es: "Delicias Locales" },
-          title: { en: "Taste the Culture, Live the City", ar: "تذوّق الثقافة وعِش المدينة", es: "Prueba la Cultura, Vive la Ciudad" },
+          label: { en: "Independent family-run stops", ar: "محطات عائلية مستقلة", es: "Paradas familiares independientes" },
+          title: { en: "The Stops", ar: "المحطات", es: "Las Paradas" },
           body: {
-            en: "Beyond food, ZOWAR is a journey through Amman’s stories—follow clues, meet local gems, and explore one stop at a time.",
-            ar: "أكثر من مجرد طعام — زوّار رحلة داخل قصص عمّان. اتبع الإشارات واكتشف الأماكن المحلية خطوة بخطوة.",
-            es: "Más que comida, ZOWAR es un viaje por las historias de Amán — sigue pistas, descubre joyas locales y explora parada a parada.",
+            en: "Each clue leads to a real local business.",
+            ar: "كل لغز يقودك إلى محل محلي حقيقي.",
+            es: "Cada pista te lleva a un negocio local real.",
           },
           imageSrc: "/images/about/cultural.jpg",
           imageAlt: { en: "Colorful streets of Amman", ar: "شوارع عمّان الملوّنة", es: "Las coloridas calles de Amán" },
@@ -153,8 +156,8 @@ export default function HomeClient() {
         },
         {
           key: "dietary" as const,
+          // TODO: change label to "Vegetarian options on request" once confirmed.
           label: { en: "Dietary Restrictions", ar: "قيود غذائية", es: "Restricciones Dietéticas" },
-          flip: { en: "Tailored Experience", ar: "تجربة مخصّصة", es: "Experiencia Personalizada" },
           title: { en: "Made for Your Preferences", ar: "مصممة حسب تفضيلاتك", es: "Diseñada para Tus Preferencias" },
           body: {
             en: "Tell us your needs (vegetarian, allergies, etc.) and we’ll guide you to the best-fit stops for your group.",
@@ -167,13 +170,12 @@ export default function HomeClient() {
         },
         {
           key: "moments" as const,
-          label: { en: "Memorable Moments", ar: "لحظات لا تُنسى", es: "Momentos Memorables" },
-          flip: { en: "Lasting Memories", ar: "ذكريات تدوم", es: "Recuerdos Duraderos" },
-          title: { en: "Moments Worth Keeping", ar: "لحظات تستحق أن تُحفظ", es: "Momentos que Vale la Pena Guardar" },
+          label: { en: "Hints on demand, or reveal the answer", ar: "تلميحات عند الطلب، أو اكشف الإجابة", es: "Pistas cuando las pidas, o revela la respuesta" },
+          title: { en: "Never Stuck for Long", ar: "لن تعلق طويلًا", es: "Nunca Atascado por Mucho Tiempo" },
           body: {
-            en: "Each stop is a small story—photos, laughs, and a finale with a view. Perfect for couples, friends, and visitors.",
-            ar: "كل محطة قصة صغيرة — صور وضحكات ونهاية بإطلالة. مثالية للأصدقاء والزوار.",
-            es: "Cada parada es una pequeña historia — fotos, risas y un final con vistas. Perfecta para parejas, amigos y visitantes.",
+            en: "Every clue comes with hints that unlock one by one. Still stuck? Reveal the answer and head to the next stop, so the walk keeps moving at your pace.",
+            ar: "كل لغز يأتي مع تلميحات تُفتح واحدًا تلو الآخر. ما زلت عالقًا؟ اكشف الإجابة وتابع إلى المحطة التالية، لتبقى الجولة على وتيرتك.",
+            es: "Cada acertijo trae pistas que se desbloquean una a una. ¿Sigues atascado? Revela la respuesta y sigue a la siguiente parada, para que el recorrido avance a tu ritmo.",
           },
           imageSrc: "/images/about/moments.jpg",
           imageAlt: { en: "Friends enjoying a rooftop view", ar: "أصدقاء يستمتعون بإطلالة", es: "Amigos disfrutando de una vista desde una azotea" },
@@ -182,7 +184,6 @@ export default function HomeClient() {
         {
           key: "booking" as const,
           label: { en: "Easy Booking", ar: "حجز سهل", es: "Reserva Fácil" },
-          flip: { en: "Seamless Process", ar: "عملية سلسة", es: "Proceso Sin Complicaciones" },
           title: { en: "Book in Minutes", ar: "احجز خلال دقائق", es: "Reserva en Minutos" },
           body: {
             en: "Pick a date, checkout securely, and you’re set. After booking, your Puzzle Portal unlocks to guide you through the route. Your Zowar payment is made once at checkout, with no additional Zowar charges during the experience unless you choose optional extras outside the package.",
@@ -199,39 +200,6 @@ export default function HomeClient() {
 
   const [activeAboutKey, setActiveAboutKey] = useState<AboutTabKey>("cultural");
   const activeAbout = aboutTabs.find((x) => x.key === activeAboutKey) ?? aboutTabs[0];
-
-  function TabLabel({
-    label,
-    flip,
-    active,
-  }: {
-    label: string;
-    flip: string;
-    active: boolean;
-  }) {
-    return (
-      <span className="relative inline-block h-[1.3em] leading-none perspective-[900px]">
-        <span
-          className="relative inline-block"
-          style={{
-            transformStyle: "preserve-3d",
-            transition: "transform 500ms ease",
-            transform: active ? "rotateX(180deg)" : "rotateX(0deg)",
-          }}
-        >
-          <span className="block" style={{ backfaceVisibility: "hidden" }}>
-            {label}
-          </span>
-          <span
-            className="block absolute inset-0 z-orange"
-            style={{ transform: "rotateX(180deg)", backfaceVisibility: "hidden" }}
-          >
-            {flip}
-          </span>
-        </span>
-      </span>
-    );
-  }
 
   /* -------------------- FOOTER TEXT -------------------- */
   const footer = useMemo(
@@ -250,7 +218,6 @@ export default function HomeClient() {
         newsletter: { en: "Newsletter", ar: "النشرة البريدية", es: "Boletín" },
         partnerships: { en: "Partnerships", ar: "الشراكات", es: "Colaboraciones" },
       },
-      rightTitle: { en: "Taste Amman!", ar: "تذوّق عمّان!", es: "¡Prueba Amán!" },
       terms: { en: "Terms of Service", ar: "شروط الخدمة", es: "Términos de Servicio" },
       copyright: { en: "COPYRIGHT ©", ar: "حقوق النشر ©", es: "Derechos de autor ©" },
     }),
@@ -279,15 +246,23 @@ export default function HomeClient() {
       n: "2",
       title: tr("Solve", "حلّ", "Resuelve"),
       body: tr("Follow clues through the city", "اتبع الإشارات عبر المدينة", "Sigue las pistas por la ciudad"),
-      footer: tr("Hints are available if you get stuck.", "ستحصل على تلميحات عند الحاجة.", "Hay pistas disponibles si te quedas atascado."),
+      footer: tr(
+        "Hints unlock one by one. Still stuck? Reveal the answer and keep walking.",
+        "تُفتح التلميحات واحدًا تلو الآخر. ما زلت عالقًا؟ اكشف الإجابة وتابع المشي.",
+        "Las pistas se desbloquean una a una. ¿Sigues atascado? Revela la respuesta y sigue caminando."
+      ),
     },
     {
       iconSrc: "/images/Icons/Food.png",
       iconAlt: tr("Food icon", "أيقونة الطعام", "Icono de comida"),
       n: "3",
       title: tr("Taste", "تذوّق", "Prueba"),
-      body: tr("Enjoy iconic bites along the way", "استمتع بقمات أيقونية", "Disfruta bocados icónicos a lo largo del camino"),
-      footer: tr("Finish with a view + a final bite.", "النهاية بإطلالة + لقمة مميزة.", "Termina con unas vistas + un último bocado."),
+      body: tr("Taste assorted local delicacies along the way", "تذوّق تشكيلة من الأطباق المحلية الشهية على طول الطريق", "Prueba una selección de delicias locales por el camino"),
+      footer: tr(
+        "Finish with a view and something sweet to top it off.",
+        "اختم بإطلالة وشيء حلو يكمّل التجربة.",
+        "Termina con unas vistas y algo dulce para rematar."
+      ),
     },
   ];
 
@@ -555,9 +530,9 @@ export default function HomeClient() {
 
             <p className="mx-auto mt-4 max-w-3xl text-sm sm:text-lg text-white/90">
               {tr(
-                "A self-guided food and puzzle experience in Amman where you solve clues, taste iconic local bites, and discover the city at your own pace.",
-                "تجربة مدينة ذاتية الإرشاد حيث تحل الألغاز، وتتذوّق لقمات أيقونية، وتكتشف عمّان على وتيرتك.",
-                "Una experiencia urbana autoguiada donde resuelves puzzles, pruebas bocados icónicos y descubres Amán a tu ritmo."
+                "A self-guided food and puzzle experience in Amman where you solve clues, taste assorted local delicacies, and discover the city at your own pace.",
+                "تجربة مدينة ذاتية الإرشاد حيث تحل الألغاز، وتتذوّق تشكيلة من الأطباق المحلية الشهية، وتكتشف عمّان على وتيرتك.",
+                "Una experiencia urbana autoguiada donde resuelves puzzles, pruebas una selección de delicias locales y descubres Amán a tu ritmo."
               )}
             </p>
 
@@ -576,6 +551,14 @@ export default function HomeClient() {
                 {tr("Learn More", "اعرف أكثر", "Aprender Más")}
               </a>
             </div>
+
+            <p className="mt-3 text-sm text-white/85">
+              {tr(
+                `From ${fromPriceJod} JOD per person`,
+                `ابتداءً من ${fromPriceJod} د.أ للشخص`,
+                `Desde ${fromPriceJod} JOD por persona`
+              )}
+            </p>
 
             <span className="sr-only">Currency: {currency}</span>
           </div>
@@ -623,9 +606,9 @@ export default function HomeClient() {
           </h2>
           <p className="mt-4 text-base text-neutral-600 leading-relaxed">
             {tr(
-              "Zowar is a self-guided food and puzzle walk through Rainbow Street and Jabal Amman — designed for travelers and locals who want to discover the city beyond the usual sightseeing checklist. You follow clues at your own pace, stop at independent local businesses, collect food tastings along the way, and piece together a side of Amman that most visitors never find.",
-              "زوّار مسيرة ألغاز وطعام ذاتية الإرشاد عبر شارع الرينبو وجبل عمّان — مصمّمة للمسافرين والسكان المحليين الذين يريدون اكتشاف المدينة بعيدًا عن قائمة المعالم المعتادة. تتبع الإشارات على وتيرتك، وتتوقف في محلات محلية مستقلة، وتجمع تذوّقات طعام على طول الطريق، وتكتشف جانبًا من عمّان لا يجده معظم الزوار.",
-              "Zowar es un recorrido autoguiado de comida y puzzles por Rainbow Street y Jabal Amman — diseñado para viajeros y locales que quieren descubrir la ciudad más allá de la lista habitual de atracciones. Sigues las pistas a tu ritmo, te detienes en negocios locales independientes, recoges degustaciones de comida por el camino y descubres un lado de Amán que la mayoría de los visitantes nunca encuentra."
+              "Zowar is a self-guided food and puzzle walk through Rainbow Street and Jabal Amman, made for travelers and locals. You follow clues, stop at independent local businesses and collect food tastings along the way.",
+              "زوّار مسيرة ألغاز وطعام ذاتية الإرشاد عبر شارع الرينبو وجبل عمّان، مصمّمة للمسافرين والسكان المحليين. تتبع الإشارات، وتتوقف في محلات محلية مستقلة، وتجمع تذوّقات طعام على طول الطريق.",
+              "Zowar es un recorrido autoguiado de comida y puzzles por Rainbow Street y Jabal Amman, pensado para viajeros y locales. Sigues las pistas, te detienes en negocios locales independientes y recoges degustaciones de comida por el camino."
             )}
           </p>
           <a
@@ -646,9 +629,9 @@ export default function HomeClient() {
         <div className="max-w-7xl mx-auto px-6">
           <p className="text-center text-sm text-neutral-500 mb-6">
             {tr(
-              "Ideal for visitors, couples, and first-timers — no tour guide needed.",
-              "مثالية للزوار والأزواج والمبتدئين — لا حاجة لمرشد سياحي.",
-              "Ideal para visitantes, parejas y principiantes — sin guía turístico."
+              "Ideal for visitors, couples and first-timers. No tour guide needed.",
+              "مثالية للزوار والأزواج والمبتدئين. لا حاجة لمرشد سياحي.",
+              "Ideal para visitantes, parejas y principiantes. Sin guía turístico."
             )}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -673,7 +656,6 @@ export default function HomeClient() {
           {aboutTabs.map((tab) => {
             const active = tab.key === activeAboutKey;
             const labelText = tr(tab.label.en, tab.label.ar, tab.label.es);
-            const flipText = tr(tab.flip.en, tab.flip.ar, tab.flip.es);
 
             return (
               <button
@@ -686,7 +668,7 @@ export default function HomeClient() {
                   active ? "text-neutral-900" : "hover:text-neutral-900",
                 ].join(" ")}
               >
-                <TabLabel label={labelText} flip={flipText} active={active} />
+                <span className={active ? "z-orange" : ""}>{labelText}</span>
                 <span
                   className={[
                     "absolute left-1/2 -bottom-[1px] h-[2px] rounded-full bg-z-orange transition-all",
@@ -906,8 +888,6 @@ export default function HomeClient() {
                 <div className="hidden md:block w-px bg-z-orange/35" />
 
                 <div className={isAr ? "text-right" : "text-left"}>
-                  <div className="text-sm font-semibold">{tr(footer.rightTitle.en, footer.rightTitle.ar, footer.rightTitle.es)}</div>
-
                   <div className="mt-4 flex items-center gap-4">
                     <a
                       href="https://www.instagram.com/zowar.jo/"

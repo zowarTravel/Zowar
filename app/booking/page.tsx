@@ -21,4 +21,4 @@ export const metadata: Metadata = {
     url: "https://zowar.net/booking",
     images: [{ url: "/images/og/booking.jpg", width: 1200, height: 630, alt: "Hummus, bread and the Zowar puzzle on a phone" }],
   },
-}; type Locale = "en" | "ar" | "es"; export default async function BookingPage({ searchParams, }: { searchParams: Promise<{ lang?: string }>; }) { const { lang } = await searchParams; const normalizedLang = (lang ?? "").toLowerCase(); const locale: Locale = normalizedLang.startsWith("ar") ? "ar" : normalizedLang.startsWith("es") ? "es" : "en"; return <BookingClient locale={locale} />; }
+}; type Locale = "en" | "ar"; export default async function BookingPage({ searchParams, }: { searchParams: Promise<{ lang?: string }>; }) { const { lang } = await searchParams; const normalizedLang = (lang ?? "").toLowerCase(); const locale: Locale = normalizedLang.startsWith("ar") ? "ar" : "en"; return <BookingClient locale={locale} />; }

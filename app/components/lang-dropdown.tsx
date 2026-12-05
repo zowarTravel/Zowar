@@ -13,6 +13,8 @@ interface LangDropdownProps {
   isRtl?: boolean;
   /** Extra class names for the trigger button */
   buttonClassName?: string;
+  /** Languages to offer. Defaults to all three. */
+  locales?: readonly Locale[];
 }
 
 export default function LangDropdown({
@@ -20,6 +22,7 @@ export default function LangDropdown({
   basePath,
   isRtl,
   buttonClassName = "rounded-xl border border-black/10 bg-white px-3 py-2 text-sm font-semibold hover:bg-black/[0.03]",
+  locales = ["en", "ar", "es"],
 }: LangDropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
@@ -67,7 +70,7 @@ export default function LangDropdown({
             isRtl ? "left-0" : "right-0",
           ].join(" ")}
         >
-          {(["en", "ar", "es"] as const).map((l) => (
+          {locales.map((l) => (
             <button
               key={l}
               role="option"

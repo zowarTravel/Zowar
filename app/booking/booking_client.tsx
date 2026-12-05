@@ -7,7 +7,8 @@ import LangDropdown from "@/app/components/lang-dropdown";
 import { PRICE_PER_PERSON_JOD, portalPathFor, type ExperienceId } from "@/app/lib/experiences";
 import { track } from "@/app/lib/analytics";
 
-type Locale = "en" | "ar" | "es";
+// The experience runs in English and Arabic only, so booking has no Spanish.
+type Locale = "en" | "ar";
 
 interface BookingClientProps {
   locale: Locale;
@@ -182,62 +183,6 @@ const copy = {
     halfOffApplied: "تم تطبيق خصم ٥٠٪",
     qottob15Applied: "تم تطبيق خصم ١٥٪",
   },
-  es: {
-    title: "Reserva",
-    subtitle:
-      "Elige la fecha de tu experiencia. Tras el pago recibirás una confirmación + el enlace de acceso al Portal.",
-    chooseTime: "Selecciona tu hora de inicio",
-    timeNote: "Turnos cada 30 min · 3–4 horas · Medio día en Rainbow Street",
-    unavailableDay: "No disponible este día — experiencias disponibles mar, mié, jue, vie y sáb",
-    checkingSlots: "Comprobando disponibilidad…",
-    experienceTitle: "Elige tu Experiencia",
-    exp1Name: "Experiencia Calle Rainbow",
-    exp1Desc: "Un recorrido gastronómico de 7 paradas por los cafés y restaurantes de Rainbow Street.",
-    exp1Stops: "7 paradas",
-    exp1Value: "Más de 25 JOD en degustaciones y regalos incluidos",
-    exp3Name: "Lo Mejor de Calle Rainbow",
-    exp3Desc: "La experiencia de Rainbow Street en versión corta — nuestras paradas emblemáticas para cuando vas con prisa.",
-    exp3Sticker: "Lo Mejor",
-    exp3Stops: "3 paradas emblemáticas",
-    exp3Duration: "Unas 1–1,5 horas",
-    timeNoteHighlights: "Turnos cada 30 min · Unas 1–1,5 horas en Rainbow Street",
-    exp3Value: "Degustaciones y un regalo aromático incluidos",
-    exp2Name: "Experiencia Al Weibdeh",
-    exp2Desc: "Una aventura culinaria de 7 paradas por el histórico barrio de Al Weibdeh.",
-    exp2Stops: "7 paradas",
-    exp2Soon: "Próximamente",
-    exp2Notify: "Recibe novedades → sigue @zowar.jo en Instagram",
-    includedTitle: "Qué incluye",
-    included: [
-      "Un recorrido interactivo de puzzles por el barrio",
-      "Una selección de degustaciones en el camino",
-      "Artículos seleccionados de tiendas locales",
-      "Un final gratificante para la aventura",
-    ],
-    nextStepsTitle: "Próximos pasos",
-    nextSteps: [
-      "Completar el pago",
-      "Recibir el correo de confirmación",
-      "Obtener tu enlace al Portal + punto de inicio",
-      "Llegar y empezar a resolver",
-    ],
-    chooseDate: "Elige una fecha",
-    qty: "Participantes",
-    discount: "Código de descuento",
-    apply: "Aplicar",
-    summary: "Resumen del pedido",
-    subtotal: "Subtotal",
-    total: "Total",
-    pay: "Proceder al Pago",
-    loading: "Redirigiendo…",
-    toggle: "EN",
-    currency: "JOD",
-    home: "Inicio",
-    portal: "Ir al Portal",
-    freeCodeApplied: "Código de reserva gratuita aplicado",
-    halfOffApplied: "Descuento del 50% aplicado",
-    qottob15Applied: "Descuento del 15% aplicado",
-  },
 } as const;
 
 /* ---------------- Calendar picker ---------------- */
@@ -384,7 +329,7 @@ function clamp(n: number, min: number, max: number) {
 
 export default function BookingClient({ locale }: BookingClientProps) {
   const effectiveLocale: Locale =
-    locale === "ar" ? "ar" : locale === "es" ? "es" : "en";
+    locale === "ar" ? "ar" : "en";
 
   const isAr = effectiveLocale === "ar";
   const t = copy[effectiveLocale];
@@ -560,6 +505,7 @@ export default function BookingClient({ locale }: BookingClientProps) {
               locale={effectiveLocale}
               basePath="/booking"
               isRtl={isAr}
+              locales={["en", "ar"]}
             />
 
             <Link href={homeHref} className={subtleBtn}>
@@ -790,11 +736,11 @@ export default function BookingClient({ locale }: BookingClientProps) {
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-neutral-500">
                 <div className="flex items-center gap-1.5">
                   <span className="h-3 w-3 shrink-0 rounded-full bg-z-orange-soft ring-1 ring-z-orange/25" />
-                  <span>{effectiveLocale === "ar" ? "متاح" : effectiveLocale === "es" ? "Disponible" : "Available"}</span>
+                  <span>{effectiveLocale === "ar" ? "متاح" : "Available"}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-3 w-3 shrink-0 rounded-full bg-neutral-100 ring-1 ring-neutral-200" />
-                  <span>{effectiveLocale === "ar" ? "غير متاح" : effectiveLocale === "es" ? "No disponible" : "Not available"}</span>
+                  <span>{effectiveLocale === "ar" ? "غير متاح" : "Not available"}</span>
                 </div>
               </div>
 
@@ -834,7 +780,7 @@ export default function BookingClient({ locale }: BookingClientProps) {
                               : "border-black/10 bg-white text-neutral-700 hover:border-z-orange/40"
                         }`}
                       >
-                        {formatSlot(slot)}
+                        <span dir="ltr">{formatSlot(slot)}</span>
                         {booked && (
                           <span className="block text-[10px] text-neutral-300">Booked</span>
                         )}

@@ -432,7 +432,7 @@ export default function BookingClient({ locale }: BookingClientProps) {
   function applyCode() {
     const normalized = code.trim().toLowerCase();
 
-    if (normalized === "z0war") {
+    if (normalized === "z0war" || normalized === "shopping100") {
       setDiscountRate(1);
       setCodeMessage(t.freeCodeApplied);
     } else if (normalized === "halfzowar") {

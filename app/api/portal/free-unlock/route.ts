@@ -5,7 +5,7 @@ import { signPayload } from "@/app/lib/portal-token";
 const NINETY_DAYS = 90 * 24 * 3600;
 
 // Add more codes here as needed, lowercase (BESTOFAMMANFREE retired)
-const FREE_CODES = new Set<string>(["z0war"]);
+const FREE_CODES = new Set<string>(["z0war", "shopping100"]);
 
 export async function POST(req: Request) {
   try {

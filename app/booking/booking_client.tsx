@@ -80,10 +80,10 @@ const copy = {
     unavailableDay: "Not available on this day — experiences run Tue–Sat",
     checkingSlots: "Checking availability…",
     experienceTitle: "Choose Your Experience",
-    exp1Name: "Experience Rainbow Street",
+    exp1Name: "Rainbow Street Experience",
     exp1Desc: "A 7-stop culinary walk through Rainbow Street’s iconic cafés & eateries.",
     exp1Stops: "7 stops",
-    exp1Value: "Over 25 JD in tastings & gifts included",
+    exp1Value: "Over 25 JOD in tastings & gifts included",
     exp3Name: "Rainbow Street Highlights",
     exp3Desc: "The Rainbow Street experience, condensed — our signature stops for when you're short on time.",
     exp3Sticker: "Highlights",
@@ -91,7 +91,7 @@ const copy = {
     exp3Duration: "Around 1–1.5 hours",
     timeNoteHighlights: "Slots every 30 min · Around 1–1.5 hours on Rainbow Street",
     exp3Value: "Tastings & a scented gift included",
-    exp2Name: "Experience Al Weibdeh",
+    exp2Name: "Al Weibdeh Experience",
     exp2Desc: "A 7-stop food adventure through the historic Al Weibdeh neighbourhood.",
     exp2Stops: "7 stops",
     exp2Soon: "Coming soon",
@@ -113,6 +113,7 @@ const copy = {
     chooseDate: "Choose a date",
     qty: "Guests",
     discount: "Discount code",
+    discountLine: "Discount",
     apply: "Apply",
     summary: "Order summary",
     subtotal: "Subtotal",
@@ -169,6 +170,7 @@ const copy = {
     chooseDate: "اختر التاريخ",
     qty: "عدد الأشخاص",
     discount: "كود خصم",
+    discountLine: "الخصم",
     apply: "تطبيق",
     summary: "ملخص الطلب",
     subtotal: "المجموع الفرعي",
@@ -850,7 +852,7 @@ export default function BookingClient({ locale }: BookingClientProps) {
 
               {discount > 0 && (
                 <div className="flex justify-between">
-                  <span>Discount</span>
+                  <span>{t.discountLine}</span>
                   <span>
                     -{discount} {t.currency}
                   </span>

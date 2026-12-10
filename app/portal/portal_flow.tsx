@@ -174,6 +174,10 @@ export default function PortalFlow({
         }
       }
       setShowNext(shown);
+
+      /* Resume where the player left off (e.g. after a reload mid-walk), not at the first round */
+      const resume = steps.find(({ key }) => !p[key]) ?? steps[steps.length - 1];
+      setActiveRound(resume.key);
     });
 
     return () => { cancelled = true; };
@@ -237,7 +241,7 @@ export default function PortalFlow({
       {/* Sticky top controls */}
       <div className="sticky top-0 z-20 -mx-4 border-b border-neutral-100 bg-white/85 px-4 pb-3 pt-2 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className={topBtn}>
+          <Link href={`/?lang=${safeLocale}`} className={topBtn}>
             {isAr ? "الرئيسية" : "Home"}
           </Link>
           <Link href={toggleHref} className={topBtn}>
@@ -253,7 +257,7 @@ export default function PortalFlow({
             {isAr ? "التقدم" : "Progress"}
           </span>
           <span className="text-xs text-neutral-400">
-            {completedCount} / {steps.length} {isAr ? "مكتملة" : "complete"}
+            <span dir="ltr">{completedCount} / {steps.length}</span> {isAr ? "مكتملة" : "complete"}
           </span>
         </div>
 
@@ -261,7 +265,7 @@ export default function PortalFlow({
           <div className="absolute inset-x-[18px] top-1/2 -translate-y-1/2 h-0.5 rounded-full bg-neutral-200" />
           {completedCount > 0 && (
             <div
-              className="absolute left-[18px] top-1/2 -translate-y-1/2 h-0.5 rounded-full bg-z-orange transition-all duration-500"
+              className="absolute start-[18px] top-1/2 -translate-y-1/2 h-0.5 rounded-full bg-z-orange transition-all duration-500"
               style={{ width: `calc(${((completedCount - 1) / (steps.length - 1)) * 100}% * (1 - 36px / 100%))` }}
             />
           )}
@@ -283,7 +287,7 @@ export default function PortalFlow({
                   active
                     ? "scale-110 border-z-orange bg-z-orange text-white shadow-[0_0_0_4px_rgba(200,105,74,0.18)]"
                     : done
-                    ? "border-z-orange bg-z-orange-soft z-orange"
+                    ? "border-z-orange bg-[#F8EDE9] z-orange" /* opaque soft tint, so the progress line doesn't show through the ✓ */
                     : unlocked
                     ? "border-neutral-300 bg-white text-neutral-600 hover:border-z-orange hover:text-z-orange"
                     : "cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-300",

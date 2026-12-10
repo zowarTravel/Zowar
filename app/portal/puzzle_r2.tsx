@@ -140,7 +140,7 @@ export default function PuzzleR2({
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-z-orange bg-z-orange-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] z-orange">
                 {isHighlights
                   ? `${stopLabel(route, "r2", safeLocale)} · ${t.highlights.kind[safeLocale]}`
-                  : isAr ? "الجولة ٣ · لغز" : "Round 3 · Riddle"}
+                  : isAr ? "الجولة ٢ · لغز" : "Round 2 · Riddle"}
               </div>
               <h2 className="text-2xl font-semibold tracking-tight text-neutral-950">
                 {t.title[safeLocale]}

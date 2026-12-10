@@ -655,7 +655,7 @@ export default function PuzzleR7({
                 style={{ animation: "r7-fade 400ms ease-out 720ms both" }}
               >
                 <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-[12rem] flex-1">
                     <div className="text-[9px] font-bold uppercase tracking-[0.24em] text-slate-500">
                       {isAr ? "حامل الجواز" : "Passport holder"}
                     </div>

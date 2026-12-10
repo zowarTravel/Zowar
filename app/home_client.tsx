@@ -57,6 +57,12 @@ export default function HomeClient() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    // An explicit ?lang= (from links on other pages) wins over the browser language.
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    if (urlLang === "ar" || urlLang === "es" || urlLang === "en") {
+      setLocale(urlLang);
+      return;
+    }
     const browserLang = navigator.language.toLowerCase();
     if (browserLang.startsWith("ar")) setLocale("ar");
     else if (browserLang.startsWith("es")) setLocale("es");

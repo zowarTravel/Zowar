@@ -41,7 +41,7 @@ const COPY = {
     hintLabel: "وجهتك",
     hintPrefix: "توجّه إلى ",
     hintLink: "مساحة ميسا",
-    arrivedBtn: "!وجدت مساحة ميسا",
+    arrivedBtn: "وجدت مساحة ميسا!",
     successEyebrow: "محطتك التالية",
     successHead: "وجدت مساحة ميسا",
     successBody: "ادخل لتجربة تذوّق دوّارة مفاجئة تعتمد على ما هو في موسمه!",

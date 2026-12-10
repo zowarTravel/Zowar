@@ -343,9 +343,9 @@ export default function PuzzleR1({ locale, onSolved, routeDate }: { locale: Loca
 
           {/* Clue text */}
           <p className="mb-4 text-base font-medium leading-6 text-neutral-900">
-            <span className="mr-1.5 text-sm font-semibold text-z-orange">{activeWord.num}.</span>
+            <span className="me-1.5 text-sm font-semibold text-z-orange">{activeWord.num}.</span>
             {isAr ? activeWord.clue.ar : activeWord.clue.en}
-            <span className="ml-1.5 text-sm font-normal text-neutral-400">
+            <span className="ms-1.5 text-sm font-normal text-neutral-400">
               ({activeWord.answer.length})
             </span>
           </p>

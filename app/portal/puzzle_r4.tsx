@@ -56,7 +56,7 @@ const TILES: readonly Tile[] = [
   { id: "RED_SAND",       category: "DESERT",        label: { en: "Red sand",        ar: "رمال حمراء"   } },
 
   { id: "JASMINE",        category: "SOAP_SCENTS",   label: { en: "Jasmine",         ar: "ياسمين"        } },
-  { id: "SHAWERMA",       category: "JORDAN_MEALS",  label: { en: "Shawerma",        ar: "شاورما"        } },
+  { id: "SHAWERMA",       category: "JORDAN_MEALS",  label: { en: "Shawarma",        ar: "شاورما"        } },
   { id: "YELLOW_TAXI",    category: "AMMAN",         label: { en: "Yellow taxi",     ar: "تاكسي أصفر"   } },
   { id: "STARRY_NIGHT",   category: "DESERT",        label: { en: "Starry night",    ar: "نجوم السماء"  } },
 

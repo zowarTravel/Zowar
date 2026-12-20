@@ -130,6 +130,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { en: `${BASE}/blog/jordan-pass`, es: `${BASE}/blog/es/jordan-pass` } },
     },
     {
+      url: `${BASE}/blog/ramadan-in-amman`,
+      lastModified: new Date("2026-12-20"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE}/blog/downtown-amman-al-balad`,
+      lastModified: new Date("2026-12-20"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE}/blog/best-shawarma-amman`,
+      lastModified: new Date("2026-12-20"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${BASE}/blog/amman-in-winter`,
       lastModified: new Date("2026-11-04"),
       changeFrequency: "monthly",

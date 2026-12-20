@@ -11,6 +11,36 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "ramadan-in-amman",
+    title: "Ramadan in Amman 2027: A Visitor's Guide",
+    description:
+      "Dates (expected 8 February to 9 March), what is open, the rules on eating in public, iftar, qatayef, Ramadan nights downtown and Eid al-Fitr.",
+    tag: "Travel Planning",
+    readTime: "10 min read",
+    image: "/images/blog/grand-husseini-mosque-downtown-amman.jpg",
+    imageAlt: "The Grand Husseini Mosque in downtown Amman",
+  },
+  {
+    slug: "downtown-amman-al-balad",
+    title: "Downtown Amman (Al-Balad): A Local's Guide to the Old City",
+    description:
+      "The Roman Theatre and Citadel, the souks around the Grand Husseini Mosque, falafel at Hashem, knafeh at Habiba, Jafra and Duke's Diwan.",
+    tag: "Neighbourhood Guide",
+    readTime: "9 min read",
+    image: "/images/blog/downtown-amman-old-city.jpg",
+    imageAlt: "Evening crowds and market stalls in downtown Amman below the hillside houses of Jabal Al-Qal'a",
+  },
+  {
+    slug: "best-shawarma-amman",
+    title: "Best Shawarma in Amman: Where to Go & How to Order Like a Local",
+    description:
+      "Shawerma Reem at Second Circle and the other places Ammanis queue for, plus chicken or meat, sandwich or arabi, saj bread and toum.",
+    tag: "Food Guide",
+    readTime: "8 min read",
+    image: "/images/blog/jordanian-shawarma-platter.jpg",
+    imageAlt: "A platter of chicken shawarma arabi with fries",
+  },
+  {
     slug: "best-dinner-amman",
     title: "Best Dinner in Amman: Grills, Mansaf, Fine Dining & Iraqi Masgouf",
     description:

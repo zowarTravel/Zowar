@@ -34,7 +34,7 @@ export const posts: Post[] = [
     slug: "best-shawarma-amman",
     title: "Best Shawarma in Amman: Where to Go & How to Order Like a Local",
     description:
-      "Shawerma Reem at Second Circle and the other places Ammanis queue for, plus chicken or meat, sandwich or arabi, saj bread and toum.",
+      "Sarawat for the classic, Sednaya Sham for greasy cravings, Al-Day'a for chicken, Al-Mousali everywhere and Reem at Second Circle, plus how to order.",
     tag: "Food Guide",
     readTime: "8 min read",
     image: "/images/blog/jordanian-shawarma-platter.jpg",

@@ -9,12 +9,12 @@ const PUBLISHED = "20 December 2026";
 export const metadata: Metadata = {
   title: "Best Shawarma in Amman: Where to Go & How to Order Like a Local",
   description:
-    "Shawerma Reem at Second Circle and the other places Ammanis queue for, plus how shawarma works in Jordan: chicken or meat, sandwich or arabi, saj or shrak bread, and the garlic sauce.",
+    "A local's picks: Sarawat for the classic, Sednaya Sham for greasy cravings, Al-Day'a for chicken, Al-Mousali on every corner and Reem at Second Circle, plus how to order like an Ammani.",
   alternates: { canonical: "https://zowar.net/blog/best-shawarma-amman" },
   openGraph: {
     title: "Best Shawarma in Amman: Where to Go & How to Order Like a Local",
     description:
-      "Reem at Second Circle, saj shawarma, shawarma arabi and how to order: a local's guide to shawarma in Amman.",
+      "Sarawat, Sednaya Sham, Al-Day'a, Al-Mousali and Reem, and how to order: a local's guide to shawarma in Amman.",
     url: "https://zowar.net/blog/best-shawarma-amman",
     type: "article",
     images: [{ url: "/images/blog/jordanian-shawarma-platter.jpg", alt: "A platter of chicken shawarma arabi with fries" }],
@@ -22,7 +22,9 @@ export const metadata: Metadata = {
   keywords: [
     "best shawarma in Amman",
     "Shawerma Reem",
-    "Reem shawarma Second Circle",
+    "Sarawat shawarma",
+    "Al Dayaa shawarma",
+    "Mousali shawarma",
     "shawarma Jordan",
     "shawarma arabi",
     "chicken shawarma Amman",
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
 const faqs: [string, string][] = [
   [
     "Where is the best shawarma in Amman?",
-    "Ask ten Ammanis and you will get ten answers, but the name that comes up most is Shawerma Reem at Second Circle in Jabal Amman, a takeaway counter with a queue late into the night. Beyond Reem, the best shawarma is usually the busiest place in your neighbourhood.",
+    "Ask ten Ammanis and you will get ten answers. For the classic shawarma locals grew up with, try Sarawat in Tla' Al-Ali. For chicken, Al-Day'a. The most famous is Shawerma Reem at Second Circle, and Al-Mousali has reliable branches all over the city.",
   ],
   [
     "How much does shawarma cost in Amman?",
@@ -46,7 +48,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Is chicken or meat shawarma better in Jordan?",
-    "Chicken is the everyday choice in Amman and what most places do best, served with toum garlic sauce. Meat shawarma, usually beef or lamb with tahini, is where specialists like Reem stand out.",
+    "Chicken is the everyday choice in Amman and what most places do best, served with toum garlic sauce. Al-Day'a is the popular pick for chicken. Meat shawarma, usually beef or lamb with tahini, is what Reem is famous for.",
   ],
   [
     "Is shawarma in Amman safe to eat?",
@@ -103,45 +105,54 @@ const glossary: [string, string][] = [
   ["Bala bandora", "Without tomato. Swap in bala (without) for anything you want left out."],
 ];
 
-// DRAFT: Reem is confirmed (already named in what-to-eat-in-jordan). The others come from
-// Time Out Amman (Apr 2024) and Tip n' Tag (May 2025) lists. Abdallah to confirm, swap or cut each one.
 const places = [
   {
     name: "Shawerma Reem",
+    label: "The famous one",
     area: "Second Circle, Jabal Amman",
     order: "Meat sandwich, two of them",
-    detail: `The most famous shawarma in Amman, and for once the reputation is earned. Reem has been on the Second Circle since the 1970s: a narrow counter under a red-and-white awning, a spit that never stops turning, and a queue that runs late into the night with taxi drivers, students and families in cars double-parked outside.
+    detail: `The shawarma every visitor has heard of. Reem has been on the Second Circle since the 1970s: a narrow counter under a red-and-white awning, a spit that never stops turning, and a queue that runs late into the night, with cars double-parked outside.
 
-The meat shawarma is the reason to come. It is sliced thin, crisp at the edges, with a sharp, lemony marinade, wrapped small and tight with tahini and onions. The sandwiches are small, so do what everyone else does and order at least two. There is nowhere to sit: eat standing on the pavement, then go back for another.`,
-    tip: "Late evening is peak time and the queue moves fast. Know your order before you reach the counter.",
+The meat shawarma is the reason to come. It is sliced thin, crisp at the edges, with a sharp, lemony marinade, wrapped small and tight. The sandwiches are small, so do what everyone else does and order at least two. There is nowhere to sit: eat on the pavement, then decide whether to go back for another.`,
+    tip: "Late evening is peak time, but the queue moves fast. Know your order before you reach the counter.",
   },
   {
-    name: "Khobzeh w Shawarma",
-    area: "Sweifieh",
-    order: "Chicken on their fresh bread",
-    detail: `The name means "bread and shawarma", and the bread is the point: baked fresh and soft, it turns an ordinary chicken shawarma into something you remember. It appears on nearly every local list of Amman's best, and it is a good option if you are staying in west Amman.`,
-    tip: "Sweifieh is a short taxi ride from Rainbow Street, and a good stop before or after shopping in the area.",
+    name: "Sarawat",
+    label: "The classic we grew up with",
+    area: "Tla' Al-Ali",
+    order: "Chicken sandwich with toum",
+    detail: `If you grew up in Amman, this is what shawarma tastes like. Sarawat is not trendy and does not try to be: no shawarma burgers, no fusion sauces, just the shawarma sandwich the way it has been made for years.
+
+It is the shawarma a lot of Ammanis grew up on, and the one they go back to when they want that taste again.`,
+    tip: "A takeaway place at heart. Order a few and eat them in the car, like everyone else.",
   },
   {
-    name: "Shawarma 3a Saj",
-    area: "Gardens (Al-Jardens)",
-    order: "Meat on saj",
-    detail: `As the name says, the shawarma here comes on saj bread, thin and crisp from the domed griddle, with homemade pickles and sauces. The meat is slow-cooked and the wraps are bigger than Reem's.`,
-    tip: "Gardens Street is lined with snack shops. Good for a late-night food crawl.",
+    name: "Sednaya Sham",
+    label: "The greasy one we crave",
+    area: "West Amman",
+    order: "Shawarma arabi, extra toum",
+    detail: `Not the shawarma you eat when you are being sensible. Sednaya Sham is the one you crave: rich, greasy in the best way, with plenty of garlic sauce. Sednaya is a town outside Damascus, and the name tells you where the style comes from.
+
+Go hungry, and do not plan on doing anything energetic afterwards.`,
+    tip: "Bring napkins. Then bring more napkins.",
   },
   {
-    name: "Shawarma Sikh",
-    area: "Beirut Street, near Fifth Circle",
-    order: "Chicken arabi",
-    detail: `A west Amman favourite for chicken, and a good place to try shawarma arabi: the wrap toasted, cut into pieces and served with fries and garlic sauce. Fresh juice on the side.`,
-    tip: "Order the arabi to share if you are also planning dinner.",
+    name: "Al-Mousali",
+    label: "Always solid, always nearby",
+    area: "Branches across Amman",
+    order: "Whatever you feel like",
+    detail: `The reliable choice. Al-Mousali has branches all over the city, so wherever you are staying there is probably one close by, and it is consistently good. It is fast too: the counter staff move like they are being timed.
+
+It will not be the most memorable shawarma of your trip, but it will never let you down, which is worth a lot at 1 AM.`,
+    tip: "The best option when you just want good shawarma near your hotel without crossing the city.",
   },
   {
-    name: "Shawarmers",
-    area: "Rainbow Street, Jabal Amman",
+    name: "Al-Day'a",
+    label: "The popular chicken",
+    area: "Abdoun and other branches",
     order: "Chicken sandwich",
-    detail: `The easiest option if you are already on Rainbow Street, with classic chicken and meat shawarma and a lighter "healthy" version. Not the place locals drive across town for, but quick, reliable and close to everything.`,
-    tip: "Grab one on your way down the stairs to downtown.",
+    detail: `When Ammanis argue about the best chicken shawarma, Al-Day'a (written Day3a on the signs and in Arabizi) is always in the conversation. The chicken is the reason to come: well seasoned, juicy and not too oily, with a garlic sauce people are loyal to.`,
+    tip: "Order chicken. The meat is fine, but it is not why people come here.",
   },
 ];
 
@@ -235,11 +246,11 @@ export default function BestShawarmaAmman() {
           <section id="short-answer" className="scroll-mt-20 rounded-3xl border border-black/8 bg-white p-6 sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c8694a]">The short answer</p>
             <p className="mt-3 text-base leading-8 text-neutral-700">
-              <strong className="text-neutral-950">If you only have one shawarma in Amman, make it a meat sandwich at Shawerma Reem on the Second Circle.</strong>{" "}
-              Order two, eat them standing on the pavement, and do it late in the
-              evening when the queue is part of the experience. For chicken, order a
-              shawarma arabi with extra toum anywhere busy. And wherever you are, the
-              shop with the longest queue is usually the right one.
+              <strong className="text-neutral-950">It depends what you are in the mood for.</strong>{" "}
+              For the classic Amman shawarma, go to Sarawat. For something greasy
+              and indulgent, Sednaya Sham. For chicken, Al-Day&apos;a. For the
+              famous one, Reem on the Second Circle. And if you just want something
+              good near your hotel, there is probably an Al-Mousali around the corner.
             </p>
           </section>
 
@@ -314,9 +325,9 @@ export default function BestShawarmaAmman() {
 
           <Section id="where" title="Where to eat shawarma in Amman">
             <p>
-              This is not an exhaustive ranking. Amman has hundreds of shawarma shops,
-              and everyone&apos;s favourite is the one near where they grew up. These
-              are the places worth seeking out.
+              This is not a ranking. Amman has hundreds of shawarma shops, and
+              everyone&apos;s favourite is the one near where they grew up. These are
+              mine, and what each one is good for.
             </p>
             <div className="space-y-6">
               {places.map((p, i) => (
@@ -328,7 +339,8 @@ export default function BestShawarmaAmman() {
                     </h3>
                     <p className="text-sm text-neutral-500">{p.area}</p>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-[#c8694a]">Order: {p.order}</p>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-[#c8694a]">{p.label}</p>
+                  <p className="mt-1 text-sm text-neutral-600"><strong className="text-neutral-900">Order:</strong> {p.order}</p>
                   {p.detail.split("\n\n").map((para, j) => (
                     <p key={j} className="mt-3 text-sm leading-7 text-neutral-700">{para}</p>
                   ))}

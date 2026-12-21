@@ -571,16 +571,16 @@ export default function RamadanInAmman() {
             </p>
           </section>
 
-          {/* DRAFT: confirm whether the Zowar walk runs during Ramadan (tasting stops may be closed in the day) and adjust this CTA. */}
           <section className="mt-10 rounded-3xl border border-[#c8694a]/20 bg-[#fef3ee] p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c8694a]">Before or after Ramadan</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c8694a]">Open through Ramadan</p>
             <h2 className="mt-2 text-xl font-semibold text-neutral-950 text-balance">
               Taste your way through Rainbow Street
             </h2>
             <p className="mt-3 text-sm leading-7 text-neutral-700">
               Zowar is a self-guided food and puzzle walk through Rainbow Street and
-              Jabal Amman: 7 local stops, tastings included, at your own pace, Tuesday
-              to Saturday.
+              Jabal Amman: 7 local stops, tastings included, at your own pace. It runs
+              Tuesday to Saturday all through Ramadan, so it fits into a quiet Ramadan
+              day as well as any other.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-// DRAFT: set the real publish date before merging.
-const PUBLISHED_ISO = "2026-12-20";
-const PUBLISHED = "20 December 2026";
+const PUBLISHED_ISO = "2026-12-21";
+const PUBLISHED = "21 December 2026";
 
 export const metadata: Metadata = {
   title: "Best Shawarma in Amman: Where to Go & How to Order Like a Local",

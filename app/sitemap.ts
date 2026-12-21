@@ -131,19 +131,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/blog/ramadan-in-amman`,
-      lastModified: new Date("2026-12-20"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/blog/downtown-amman-al-balad`,
-      lastModified: new Date("2026-12-20"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/blog/best-shawarma-amman`,
-      lastModified: new Date("2026-12-20"),
+      lastModified: new Date("2026-12-21"),
       changeFrequency: "monthly",
       priority: 0.8,
     },

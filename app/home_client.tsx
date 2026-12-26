@@ -6,10 +6,6 @@ import Image from "next/image";
 import { Fredoka, Tajawal } from "next/font/google";
 import TestimonialsSection from "./components/TestimonialsSection";
 import { posts } from "./blog/posts";
-import { PRICE_PER_PERSON_JOD } from "@/app/lib/experiences";
-
-// Lowest per-person price across experiences, for the hero "From" line.
-const fromPriceJod = Math.min(...Object.values(PRICE_PER_PERSON_JOD));
 
 // The three newest guides, shown on the homepage.
 const featuredPosts = posts.slice(0, 3);
@@ -557,14 +553,6 @@ export default function HomeClient() {
                 {tr("Learn More", "اعرف أكثر", "Aprender Más")}
               </a>
             </div>
-
-            <p className="mt-3 text-sm text-white/85">
-              {tr(
-                `From ${fromPriceJod} JOD per person`,
-                `ابتداءً من ${fromPriceJod} د.أ للشخص`,
-                `Desde ${fromPriceJod} JOD por persona`
-              )}
-            </p>
 
             <span className="sr-only">Currency: {currency}</span>
           </div>

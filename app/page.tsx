@@ -4,7 +4,7 @@ import HomeClient from "./home_client";
 export const metadata: Metadata = {
   title: "Zowar | Self-Guided Food & Puzzle Experience in Amman",
   description:
-    "Explore Amman's iconic Rainbow Street on a self-guided food and puzzle adventure. Discover local restaurants, solve clues, and taste Jordanian flavors. From 14 JOD per person.",
+    "Explore Amman's iconic Rainbow Street on a self-guided food and puzzle adventure. Discover local restaurants, solve clues, and taste Jordanian flavors.",
   alternates: {
     canonical: "https://zowar.net",
     languages: {
@@ -69,6 +69,7 @@ const schema = {
       "@type": "Product",
       "@id": "https://zowar.net/#experience",
       name: "Zowar Rainbow Street Experience",
+      image: "https://zowar.net/images/og/booking.jpg",
       description:
         "A self-guided food and puzzle walk through Amman's Rainbow Street. Explore 7 curated stops, solve clues, and taste iconic Jordanian bites. Takes 3–4 hours — a half day on Rainbow Street.",
       brand: { "@type": "Brand", name: "Zowar" },
